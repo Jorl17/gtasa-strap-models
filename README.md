@@ -28,20 +28,20 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 The settings are in `AppRecipes.StrapModels.ini`:
 
-- `Enabled`: 0 leaves the straps as Weapons on Straps draws them.
+- `Enabled`: 0 leaves the straps as [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) draws them.
 - `LightOfPerson`: 1 gives the guns and straps the same light as a gun in the hand. 0 uses the light of the street, which is too bright. This setting is read only when the game starts.
 
 ## How it works
 
-**The straps.** Weapons on Straps calculates the light on the straps itself and draws them with RwIm3D, the function of the game for simple triangles. Proper Shaders needs the direction of each surface for its light, and its own camera for the shadows of lamps. With RwIm3D neither is there.
+**The straps.** [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) calculates the light on the straps itself and draws them with RwIm3D, the function of the game for simple triangles. [Proper Shaders](https://www.patreon.com/djjr) needs the direction of each surface for its light, and its own camera for the shadows of lamps. With RwIm3D neither is there.
 
 We put the same triangles into a model, with a direction for each point, and draw it as the game draws a weapon. The models stay from frame to frame, and we only change their points.
 
-**The guns.** The game has a separate function that draws the gun in a hand, and Proper Shaders uses the light around the person for everything that is drawn there. Weapons on Straps draws its guns as ordinary objects, which get the light of the street. We make it use the function for a gun in a hand, and use the same function for the straps.
+**The guns.** The game has a separate function that draws the gun in a hand, and [Proper Shaders](https://www.patreon.com/djjr) uses the light around the person for everything that is drawn there. [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) draws its guns as ordinary objects, which get the light of the street. We make it use the function for a gun in a hand, and use the same function for the straps.
 
-**Two guns of one kind.** With Weapon Reach, the second gun is on the other side of the body. We draw a mirrored copy of the holster or sling for it.
+**Two guns of one kind.** With [Weapon Reach](https://github.com/Jorl17/gtasa-weapon-reach), the second gun is on the other side of the body. We draw a mirrored copy of the holster or sling for it.
 
-We change Weapons on Straps only in memory, and only in the build that is listed above. A plugin that changes our settings while the game runs can call the exported function `AppRecipes_ReadSettings` afterwards.
+We change [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) only in memory, and only in the build that is listed above. A plugin that changes our settings while the game runs can call the exported function `AppRecipes_ReadSettings` afterwards.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -50,7 +50,7 @@ We read, call or change these addresses:
 | Address | Name in the source | What it is |
 |---|---|---|
 | `0x53E981` | `GAME_PROCESS_CALL` | in Idle: call CGame::Process |
-| `0x733670` | `DRAW_HELD_GUN` | the render callback of a gun in a hand. Proper Shaders replaces its start with a jump |
+| `0x733670` | `DRAW_HELD_GUN` | the render callback of a gun in a hand. [Proper Shaders](https://www.patreon.com/djjr) replaces its start with a jump |
 | `0x7491C0` | `DRAW_ATOMIC` | AtomicDefaultRenderCallBack |
 
 ### Offsets in G6BackGun.asi (Weapons on Straps 0.9.1)
@@ -68,11 +68,11 @@ The offsets count from the start of the loaded file:
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads):
 
     sh build.sh
 
-The test runs the model functions of your own `gta_sa.exe` with your own `G6BackGun.asi` from Weapons on Straps, without a window and without starting the game:
+The test runs the model functions of your own `gta_sa.exe` with your own `G6BackGun.asi` from [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html), without a window and without starting the game:
 
     test_strap_models.exe <gta_sa.exe> <G6BackGun.asi>
 
