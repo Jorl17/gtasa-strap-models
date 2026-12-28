@@ -1,6 +1,6 @@
 # Strap Models
 
-Gives the straps, holsters and guns on CJ's body the right light and shadow when you use [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) with [SA Proper Shaders](https://www.patreon.com/djjr). Without this add-on, the straps reflect light at random, their shadow is far away from CJ, and the guns are too bright.
+The right light and shadow on the straps, holsters and guns of CJ when you use [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) with [SA Proper Shaders](https://www.patreon.com/djjr). Without this add-on, the straps reflect light at random, their shadow is far away from CJ, and the guns are too bright.
 
 This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
@@ -33,11 +33,11 @@ The settings are in `AppRecipes.StrapModels.ini`:
 
 ## How it works
 
-**The straps.** [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) calculates the light on the straps itself and draws them with RwIm3D, the function of the game for simple triangles. [Proper Shaders](https://www.patreon.com/djjr) needs the direction of each surface for its light, and its own camera for the shadows of lamps. With RwIm3D neither is there.
+**The straps.** [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) calculates the light on the straps itself and draws them with RwIm3D, the function of the game for simple triangles. [Proper Shaders](https://www.patreon.com/djjr) needs the direction of each surface for the light, and a separate camera for the shadows of lamps. With RwIm3D neither is there.
 
 We put the same triangles into a model, with a direction for each point, and draw it as the game draws a weapon. The models stay from frame to frame, and we only change their points.
 
-**The guns.** The game has a separate function that draws the gun in a hand, and [Proper Shaders](https://www.patreon.com/djjr) uses the light around the person for everything that is drawn there. [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) draws its guns as ordinary objects, which get the light of the street. We make it use the function for a gun in a hand, and use the same function for the straps.
+**The guns.** There is a separate function in the game for the gun in a hand, and [Proper Shaders](https://www.patreon.com/djjr) uses the light around the person for everything that is drawn there. [Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) draws the guns as ordinary objects, with the light of the street. We make it use the function for a gun in a hand, and use the same function for the straps.
 
 **Two guns of one kind.** With [Weapon Reach](https://github.com/Jorl17/gtasa-weapon-reach), the second gun is on the other side of the body. We draw a mirrored copy of the holster or sling for it.
 
